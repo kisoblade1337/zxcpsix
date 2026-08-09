@@ -11,8 +11,7 @@
             padding: 0;
         }
         body {
-            /* Приятный темно-красный размытый градиент на фоне */
-            background: radial-gradient(circle at center, #2c0909 0%, #0a0a0c 80%);
+            background-color: #050507;
             color: #ffffff;
             font-family: 'Inter', -apple-system, sans-serif;
             display: flex;
@@ -23,17 +22,52 @@
             position: relative;
         }
         
-        /* Дополнительное мягкое размытое пятно для глубины фона */
-        body::before {
-            content: '';
+        /* Живой анимированный фон */
+        .bg-animation {
             position: absolute;
-            width: 400px;
-            height: 400px;
-            background: #ff1f44;
-            opacity: 0.08;
-            filter: blur(120px);
-            border-radius: 50%;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
             pointer-events: none;
+        }
+
+        /* Первая летающая сфера (Красная) */
+        .blob-1 {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: #ff1f44;
+            opacity: 0.12;
+            filter: blur(140px);
+            border-radius: 50%;
+            animation: flyAround 25s infinite alternate ease-in-out;
+        }
+
+        /* Вторая летающая сфера (Фиолетовая) */
+        .blob-2 {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: #a370ff;
+            opacity: 0.1;
+            filter: blur(150px);
+            border-radius: 50%;
+            animation: flyAroundInverse 30s infinite alternate ease-in-out;
+        }
+
+        @keyframes flyAround {
+            0% { top: -10%; left: -10%; transform: scale(1); }
+            50% { top: 60%; left: 70%; transform: scale(1.2); }
+            100% { top: 30%; left: 20%; transform: scale(0.9); }
+        }
+
+        @keyframes flyAroundInverse {
+            0% { bottom: -10%; right: -10%; transform: scale(1.1); }
+            50% { bottom: 50%; right: 60%; transform: scale(0.8); }
+            100% { bottom: 20%; right: 10%; transform: scale(1.2); }
         }
 
         .container {
@@ -43,7 +77,7 @@
         }
 
         .btn {
-            background: transparent;
+            background: rgba(255, 255, 255, 0.03);
             color: #ffffff;
             border: 2px solid rgba(255, 255, 255, 0.8);
             padding: 18px 45px;
@@ -51,16 +85,17 @@
             font-weight: 600;
             border-radius: 50px;
             cursor: pointer;
-            backdrop-filter: blur(5px);
+            backdrop-filter: blur(10px);
             transition: all 0.4s ease;
             letter-spacing: 1px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
         }
 
         .btn:hover {
             background: #ffffff;
             color: #0a0a0c;
-            box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
-            transform: translateY(-2px);
+            box-shadow: 0 0 35px rgba(255, 255, 255, 0.4);
+            transform: translateY(-3px);
         }
 
         h1 {
@@ -68,19 +103,16 @@
             font-weight: 900;
             text-transform: uppercase;
             letter-spacing: -1px;
-            /* Фиолетово-белый градиент */
-            background: linear-gradient(135deg, #ffffff 30%, #a370ff 100%);
+            background: linear-gradient(135deg, #ffffff 40%, #a370ff 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-shadow: 0 10px 40px rgba(163, 112, 255, 0.2);
+            text-shadow: 0 10px 50px rgba(163, 112, 255, 0.3);
             display: none;
             opacity: 0;
-            /* Плавная анимация проявления */
             transition: opacity 1.2s ease, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-            transform: translateY(20px);
+            transform: translateY(30px);
         }
 
-        /* Класс для плавного включения анимации через JS */
         h1.show {
             display: block;
             opacity: 1;
@@ -89,6 +121,12 @@
     </style>
 </head>
 <body>
+
+    <!-- Задний план с анимацией -->
+    <div class="bg-animation">
+        <div class="blob-1"></div>
+        <div class="blob-2"></div>
+    </div>
 
     <div class="container">
         <button class="btn" id="secretBtn">Кликни, если не хуесос</button>
@@ -100,7 +138,6 @@
             this.style.display = 'none';
             const msg = document.getElementById('message');
             
-            // Сначала делаем элемент видимым в DOM, затем плавно проявляем
             msg.style.display = 'block';
             setTimeout(() => {
                 msg.classList.add('show');
